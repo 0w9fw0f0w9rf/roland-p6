@@ -1,0 +1,337 @@
+/* Roland P-6 Guide — Design System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0F0F12;
+  --s1:        #1A1A1F;
+  --s2:        #222228;
+  --s3:        #2C2C34;
+  --border:    rgba(255,255,255,.07);
+  --border-s:  rgba(255,255,255,.14);
+
+  --danger:    #E8341D;
+  --danger-bg: rgba(232,52,29,.12);
+  --danger-br: rgba(232,52,29,.3);
+  --success:   #22C55E;
+  --success-bg:rgba(34,197,94,.12);
+  --success-br:rgba(34,197,94,.3);
+  --warning:   #F59E0B;
+  --warning-bg:rgba(245,158,11,.12);
+  --warning-br:rgba(245,158,11,.3);
+  --accent:    #3B82F6;
+  --accent-bg: rgba(59,130,246,.12);
+  --accent-br: rgba(59,130,246,.3);
+  --pro:       #8B5CF6;
+  --pro-bg:    rgba(139,92,246,.12);
+  --pro-br:    rgba(139,92,246,.3);
+
+  --led-bg:    #0D0D0A;
+  --led-fg:    #F0A020;
+
+  --t1: rgba(255,255,255,.92);
+  --t2: rgba(255,255,255,.65);
+  --t3: rgba(255,255,255,.4);
+
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 20px;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--t1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: env(safe-area-inset-top, 1rem) 1rem env(safe-area-inset-bottom, 1rem);
+}
+
+/* ── Phone frame ─────────────────────────────────── */
+.phone {
+  background: var(--s1);
+  border-radius: var(--r-xl);
+  border: 0.5px solid var(--border-s);
+  width: 100%;
+  max-width: 390px;
+  height: min(720px, calc(100svh - 2rem));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,.65), 0 0 0 0.5px var(--border);
+  position: relative;
+}
+
+/* ── Scrollable screen area ──────────────────────── */
+.screen-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+}
+.screen-area.chat-layout {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.screen-area::-webkit-scrollbar { width: 2px; }
+.screen-area::-webkit-scrollbar-thumb { background: var(--border-s); border-radius: 2px; }
+
+/* ── Common layout ───────────────────────────────── */
+.p { padding: 16px; }
+.pt0 { padding-top: 0; }
+
+.sl {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--t3);
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  margin: 14px 0 8px;
+}
+.sl:first-child { margin-top: 2px; }
+
+.card {
+  background: var(--s2);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.card-tap { cursor: pointer; transition: background .15s; }
+.card-tap:hover { background: var(--s3); }
+
+/* ── Progress bar ────────────────────────────────── */
+.pbar {
+  height: 3px;
+  background: var(--border-s);
+  border-radius: 2px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.pfill { height: 100%; border-radius: 2px; transition: width .4s ease; }
+
+/* ── Badge (round level indicator) ──────────────── */
+.badge {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 500; font-size: 12px; flex-shrink: 0;
+}
+.badge-done  { background: var(--success-bg); color: var(--success); border: 0.5px solid var(--success-br); }
+.badge-cur   { background: var(--danger-bg);  color: var(--danger);  border: 0.5px solid var(--danger-br); }
+.badge-lock  { background: var(--s2); color: var(--t3); }
+.badge-warn  { background: var(--warning-bg); color: var(--warning); }
+.badge-accent{ background: var(--accent-bg);  color: var(--accent);  border: 0.5px solid var(--accent-br); }
+.badge-pro   { background: var(--pro-bg);     color: var(--pro);     border: 0.5px solid var(--pro-br); }
+
+/* ── Chip / tag ──────────────────────────────────── */
+.chip {
+  font-size: 10px; padding: 4px 10px; border-radius: 20px;
+  border: 0.5px solid var(--border-s); background: var(--s2);
+  cursor: pointer; color: var(--t2); transition: background .15s;
+  white-space: nowrap; font-family: var(--font);
+}
+.chip:hover { background: var(--s3); }
+
+/* ── Grid ────────────────────────────────────────── */
+.g2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-bottom: 12px; }
+.g3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+
+/* ── Tile (home grid) ────────────────────────────── */
+.tile {
+  background: var(--s2); border: 0.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 14px 10px;
+  cursor: pointer; text-align: center; transition: background .15s;
+}
+.tile:hover { background: var(--s3); }
+.tile i { font-size: 26px; display: block; margin-bottom: 6px; }
+.tile-lbl { font-size: 13px; font-weight: 500; color: var(--t1); }
+.tile-dsc { font-size: 10px; color: var(--t3); margin-top: 2px; }
+
+/* ── Level / lesson rows ─────────────────────────── */
+.lrow {
+  background: var(--s2); border: 0.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 12px 14px;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 10px;
+  cursor: pointer; transition: background .15s;
+}
+.lrow:hover { background: var(--s3); }
+.lrow.locked { cursor: not-allowed; opacity: .55; }
+
+/* ── Chat bubbles ────────────────────────────────── */
+.bub {
+  padding: 10px 13px; font-size: 12px; line-height: 1.65;
+  margin-bottom: 8px; max-width: 92%; word-break: break-word;
+}
+.bub-ai {
+  background: var(--s2); border: 0.5px solid var(--border);
+  color: var(--t1); border-radius: 12px 12px 12px 4px;
+}
+.bub-user {
+  background: var(--accent-bg); border: 0.5px solid var(--accent-br);
+  color: var(--t1); border-radius: 12px 12px 4px 12px; margin-left: auto;
+}
+.bub-label { font-size: 10px; color: var(--t3); margin-bottom: 4px; }
+
+/* ── Input ───────────────────────────────────────── */
+.inp {
+  flex: 1; border: 0.5px solid var(--border-s);
+  border-radius: var(--r-md); padding: 8px 11px;
+  font-size: 12px; background: var(--s2); color: var(--t1);
+  font-family: var(--font); min-width: 0;
+}
+.inp:focus { outline: none; border-color: var(--accent); }
+.inp::placeholder { color: var(--t3); }
+
+/* ── Search bar ──────────────────────────────────── */
+.sbar {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--s2); border: 0.5px solid var(--border-s);
+  border-radius: var(--r-md); padding: 8px 10px; margin-bottom: 12px;
+}
+.sbar input {
+  border: none; background: transparent; color: var(--t1);
+  font-size: 12px; outline: none; flex: 1; font-family: var(--font);
+}
+.sbar input::placeholder { color: var(--t3); }
+
+/* ── Manual chapter row ──────────────────────────── */
+.ch-row {
+  display: flex; align-items: center; padding: 11px 0;
+  border-bottom: 0.5px solid var(--border);
+  cursor: pointer; gap: 10px;
+}
+.ch-icon {
+  width: 32px; height: 32px; border-radius: var(--r-sm);
+  background: var(--s2); display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0;
+}
+.sec-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 0; cursor: pointer; border-bottom: 0.5px solid var(--border);
+}
+.sec-body {
+  padding: 10px 0 8px; font-size: 12px; color: var(--t2);
+  line-height: 1.7; border-bottom: 0.5px solid var(--border);
+}
+
+/* ── Exercise card ───────────────────────────────── */
+.ex-card {
+  background: var(--s2); border: 0.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 14px; margin-bottom: 10px;
+  cursor: pointer; transition: background .15s;
+}
+.ex-card:hover { background: var(--s3); }
+
+/* ── Buttons ─────────────────────────────────────── */
+.btn-back {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 9px; border-radius: 20px;
+  border: 0.5px solid var(--border-s); background: var(--s2);
+  color: var(--t2); font-size: 11px; cursor: pointer;
+  margin-bottom: 12px; font-family: var(--font);
+}
+.btn-full {
+  width: 100%; padding: 11px; border-radius: var(--r-md);
+  border: none; font-size: 13px; font-weight: 500;
+  cursor: pointer; font-family: var(--font); transition: opacity .15s;
+}
+.btn-full:active { opacity: .8; }
+.btn-icon {
+  padding: 8px 11px; border-radius: var(--r-md); border: 0.5px solid var(--border-s);
+  cursor: pointer; font-family: var(--font); font-size: 13px;
+}
+
+/* ── Pad (large, onboarding) ─────────────────────── */
+.pad-lg {
+  border-radius: 8px; padding: 12px 6px; text-align: center;
+  border: 0.5px solid var(--border); background: var(--s2);
+  transition: background .22s, border-color .22s;
+}
+.pad-lg.lit { background: var(--warning-bg); border-color: var(--warning-br); }
+.pad-name { font-size: 10px; font-weight: 500; display: block; color: var(--t1); }
+.pad-sub  { font-size: 9px; color: var(--t3); display: block; margin-top: 1px; }
+
+/* ── Settings modal ──────────────────────────────── */
+.modal-overlay {
+  position: absolute; inset: 0; background: rgba(0,0,0,.75);
+  display: flex; align-items: flex-end; z-index: 100;
+}
+.modal-sheet {
+  background: var(--s1); border-top: 0.5px solid var(--border-s);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  padding: 20px 16px 32px; width: 100%;
+}
+.modal-handle {
+  width: 36px; height: 4px; border-radius: 2px;
+  background: var(--border-s); margin: 0 auto 16px;
+}
+
+/* ── Utility ─────────────────────────────────────── */
+.text-danger  { color: var(--danger); }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-accent  { color: var(--accent); }
+.text-pro     { color: var(--pro); }
+.text-muted   { color: var(--t3); }
+.text-sec     { color: var(--t2); }
+.fw500 { font-weight: 500; }
+.fw600 { font-weight: 600; }
+.fs10  { font-size: 10px; }
+.fs11  { font-size: 11px; }
+.fs12  { font-size: 12px; }
+.fs13  { font-size: 13px; }
+.fs14  { font-size: 14px; }
+.fs16  { font-size: 16px; }
+.row   { display: flex; align-items: center; }
+.row-sb{ display: flex; align-items: center; justify-content: space-between; }
+.gap4  { gap: 4px; }  .gap6  { gap: 6px; }  .gap8  { gap: 8px; }
+.gap10 { gap: 10px; } .gap12 { gap: 12px; }
+.flex1 { flex: 1; }
+.mt2   { margin-top: 2px; }  .mt4 { margin-top: 4px; }
+.mt6   { margin-top: 6px; }  .mt8 { margin-top: 8px; }
+.mt10  { margin-top: 10px; } .mt12{ margin-top: 12px; }
+.mb4   { margin-bottom: 4px; }  .mb6 { margin-bottom: 6px; }
+.mb8   { margin-bottom: 8px; }  .mb10{ margin-bottom: 10px; }
+.divider { height: 0.5px; background: var(--border); margin: 6px 0; }
+
+/* ── LED display (hardware simulation) ──────────── */
+.led {
+  background: var(--led-bg);
+  color: var(--led-fg);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  letter-spacing: 1.5px;
+  font-weight: 500;
+  min-width: 52px;
+  text-align: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(240,160,32,.15);
+  box-shadow: 0 0 8px rgba(240,160,32,.1) inset;
+}
+
+/* ── Pad grid (header mini) ──────────────────────── */
+.pad-grid-mini {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; flex-shrink: 0;
+}
+.pad-mini {
+  width: 13px; height: 13px; border-radius: 2px;
+  background: var(--s3); border: 0.5px solid var(--border);
+  transition: background .22s, border-color .22s;
+}
+.pad-mini.lit { background: var(--warning-bg); border-color: var(--warning-br); }
+
+/* ── Scrollbars global ───────────────────────────── */
+* { scrollbar-width: thin; scrollbar-color: var(--border-s) transparent; }

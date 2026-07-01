@@ -1,0 +1,13 @@
+{
+  "name": "Roland P-6 Guide",
+  "short_name": "P-6 Guide",
+  "description": "Guida interattiva ufficiale per il Roland P-6 Creative Sampler",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0F0F12",
+  "theme_color": "#E8341D",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
